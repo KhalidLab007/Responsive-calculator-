@@ -54,13 +54,25 @@ button{
   color: #ffffff;
 }
 
+button:active{
+  background-color: #505050;
+}
+
 .operator{
   background: #ff9500;
   color: #000000;
 }
 
+.operator:active{
+  background-color: #f4a940;
+}
+
 .cancel{
   background:  #d32f2f;;
+}
+
+.cancel:active{
+  background-color: #e83636;
 }
 
 .equal{
