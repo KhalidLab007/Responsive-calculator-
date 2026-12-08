@@ -10,8 +10,6 @@ let previousNum = '';
 
 let operator = '';
 
-// Functions
-
 // Event Listeners
 
 buttonsContainer.addEventListener('click', (event) => {
@@ -44,21 +42,7 @@ buttonsContainer.addEventListener('click', (event) => {
     // if a real button was clicked,
 
     // Number Input Functionality
-    if (
-      buttonValue === '0' ||
-      buttonValue === '1' ||
-      buttonValue === '2' ||
-      buttonValue === '3' ||
-      buttonValue === '4' ||
-      buttonValue === '5' ||
-      buttonValue === '1' ||
-      buttonValue === '1' ||
-      buttonValue === '6' ||
-      buttonValue === '7' ||
-      buttonValue === '8' ||
-      buttonValue === '9' ||
-      buttonValue === '.'
-    ) {
+    if (!isNaN(buttonValue) || buttonValue === '.') {
       currentNum += buttonValue;
 
       display.value = currentNum;
