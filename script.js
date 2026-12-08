@@ -40,8 +40,6 @@ buttonsContainer.forEach((button) => {
       event.target.textContent !== '='
     ) {
       // if it's not a real button!
-      currentNum = '';
-      display.value = currentNum;
     } else {
       // if a real button was clicked,
 
@@ -96,17 +94,6 @@ buttonsContainer.forEach((button) => {
         }
       }
 
-      // Delete functionality
-      if (event.target.textContent === 'c') {
-        currentNum = '';
-        previousNum = '';
-        operator = '';
-        display.value = currentNum;
-      } else if (event.target.textContent === 'DEL') {
-        currentNum = currentNum.slice(0, -1);
-        display.value = currentNum;
-      }
-
       // Operators & State Saving
       if (
         event.target.textContent === '+' ||
@@ -136,10 +123,28 @@ buttonsContainer.forEach((button) => {
         } else {
           operator = event.target.textContent;
         }
-        const currentDisplay = `${previousNum} ${operator} ${currentNum}`;
-        display.value = currentDisplay;
+      }
+
+      // Delete functionality
+      if (event.target.textContent === 'c') {
+        currentNum = '';
+        previousNum = '';
+        operator = '';
+        display.value = currentNum;
+      } else if (event.target.textContent === 'DEL') {
+        currentNum = currentNum.slice(0, -1);
+        display.value = currentNum;
+
+        if (currentNum === '') {
+          operator = operator.slice(0, -1);
+        }
+        if (operator === '' && currentNum === '') {
+          previousNum = previousNum.slice(0, -1);
+        }
       }
     }
+    const currentDisplay = `${previousNum} ${operator} ${currentNum}`;
+    display.value = currentDisplay;
 
     console.log(
       `${previousNum} : ${operator} : ${currentNum}`
