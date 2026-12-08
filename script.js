@@ -2,8 +2,7 @@
 
 const display = document.querySelector('.display');
 
-const buttonsContainer =
-  document.querySelectorAll('.buttons');
+const buttonsContainer = document.querySelector('.buttons');
 
 let currentNum = '';
 
@@ -15,146 +14,153 @@ let operator = '';
 
 // Event Listeners
 
-buttonsContainer.forEach((button) => {
-  button.addEventListener('click', (event) => {
-    event.stopPropagation();
+buttonsContainer.addEventListener('click', (event) => {
+  event.stopPropagation();
 
+  const buttonValue = event.target.textContent;
+
+  if (
+    buttonValue !== '0' &&
+    buttonValue !== '1' &&
+    buttonValue !== '2' &&
+    buttonValue !== '3' &&
+    buttonValue !== '4' &&
+    buttonValue !== '5' &&
+    buttonValue !== '6' &&
+    buttonValue !== '7' &&
+    buttonValue !== '8' &&
+    buttonValue !== '9' &&
+    buttonValue !== '.' &&
+    buttonValue !== '+' &&
+    buttonValue !== '-' &&
+    buttonValue !== 'DEL' &&
+    buttonValue !== '*' &&
+    buttonValue !== '/' &&
+    buttonValue !== 'c' &&
+    buttonValue !== '='
+  ) {
+    // if it's not a real button!
+  } else {
+    // if a real button was clicked,
+
+    // Number Input Functionality
     if (
-      event.target.textContent !== '0' &&
-      event.target.textContent !== '1' &&
-      event.target.textContent !== '2' &&
-      event.target.textContent !== '3' &&
-      event.target.textContent !== '4' &&
-      event.target.textContent !== '5' &&
-      event.target.textContent !== '6' &&
-      event.target.textContent !== '7' &&
-      event.target.textContent !== '8' &&
-      event.target.textContent !== '9' &&
-      event.target.textContent !== '.' &&
-      event.target.textContent !== '+' &&
-      event.target.textContent !== '-' &&
-      event.target.textContent !== 'DEL' &&
-      event.target.textContent !== '*' &&
-      event.target.textContent !== '/' &&
-      event.target.textContent !== 'c' &&
-      event.target.textContent !== '='
+      buttonValue === '0' ||
+      buttonValue === '1' ||
+      buttonValue === '2' ||
+      buttonValue === '3' ||
+      buttonValue === '4' ||
+      buttonValue === '5' ||
+      buttonValue === '1' ||
+      buttonValue === '1' ||
+      buttonValue === '6' ||
+      buttonValue === '7' ||
+      buttonValue === '8' ||
+      buttonValue === '9' ||
+      buttonValue === '.'
     ) {
-      // if it's not a real button!
-    } else {
-      // if a real button was clicked,
+      currentNum += buttonValue;
 
-      // Number Input Functionality
+      display.value = currentNum;
+    }
+
+    // Edge Case
+    if (currentNum === '0' && buttonValue !== '.') {
       if (
-        event.target.textContent === '0' ||
-        event.target.textContent === '1' ||
-        event.target.textContent === '2' ||
-        event.target.textContent === '3' ||
-        event.target.textContent === '4' ||
-        event.target.textContent === '5' ||
-        event.target.textContent === '1' ||
-        event.target.textContent === '1' ||
-        event.target.textContent === '6' ||
-        event.target.textContent === '7' ||
-        event.target.textContent === '8' ||
-        event.target.textContent === '9' ||
-        event.target.textContent === '.'
+        currentNum.charAt(1) === '.' ||
+        buttonValue === '.'
       ) {
-        currentNum += event.target.textContent;
-
+        currentNum + buttonValue;
         display.value = currentNum;
-      }
-
-      // Edge Case
-      if (
-        currentNum.charAt(0) === '0' &&
-        event.target.textContent !== '.'
+      } else if (
+        buttonValue === '0' ||
+        buttonValue === '1' ||
+        buttonValue === '2' ||
+        buttonValue === '3' ||
+        buttonValue === '4' ||
+        buttonValue === '5' ||
+        buttonValue === '1' ||
+        buttonValue === '1' ||
+        buttonValue === '6' ||
+        buttonValue === '7' ||
+        buttonValue === '8' ||
+        buttonValue === '9'
       ) {
-        if (
-          currentNum.charAt(1) === '.' ||
-          event.target.textContent === '.'
-        ) {
-          currentNum + event.target.textContent;
-          display.value = currentNum;
-        } else if (
-          event.target.textContent === '0' ||
-          event.target.textContent === '1' ||
-          event.target.textContent === '2' ||
-          event.target.textContent === '3' ||
-          event.target.textContent === '4' ||
-          event.target.textContent === '5' ||
-          event.target.textContent === '1' ||
-          event.target.textContent === '1' ||
-          event.target.textContent === '6' ||
-          event.target.textContent === '7' ||
-          event.target.textContent === '8' ||
-          event.target.textContent === '9'
-        ) {
-          currentNum = event.target.textContent;
-          display.value = currentNum;
-        }
-      }
-
-      // Operators & State Saving
-      if (
-        event.target.textContent === '+' ||
-        event.target.textContent === '-' ||
-        event.target.textContent === '*' ||
-        event.target.textContent === '/'
-      ) {
-        previousNum = currentNum;
-        currentNum = '';
-
-        if (
-          event.target.textContent === '0' ||
-          event.target.textContent === '1' ||
-          event.target.textContent === '2' ||
-          event.target.textContent === '3' ||
-          event.target.textContent === '4' ||
-          event.target.textContent === '5' ||
-          event.target.textContent === '1' ||
-          event.target.textContent === '1' ||
-          event.target.textContent === '6' ||
-          event.target.textContent === '7' ||
-          event.target.textContent === '8' ||
-          event.target.textContent === '9' ||
-          event.target.textContent === '.'
-        ) {
-          currentNum = event.target.textContent;
-        } else {
-          operator = event.target.textContent;
-        }
-      }
-
-      // Delete functionality
-      if (event.target.textContent === 'c') {
-        currentNum = '';
-        previousNum = '';
-        operator = '';
+        currentNum = buttonValue;
         display.value = currentNum;
-      } else if (event.target.textContent === 'DEL') {
-        currentNum = currentNum.slice(0, -1);
-        display.value = currentNum;
-
-        if (currentNum === '') {
-          operator = operator.slice(0, -1);
-        }
-        if (operator === '' && currentNum === '') {
-          previousNum = previousNum.slice(0, -1);
-        }
       }
     }
+
+    // Operators & State Saving
+    if (
+      buttonValue === '+' ||
+      buttonValue === '-' ||
+      buttonValue === '*' ||
+      buttonValue === '/'
+    ) {
+      if (currentNum === '') {
+      } else {
+        previousNum = currentNum;
+        operator = buttonValue;
+        currentNum = '';
+        display.value = `${previousNum} ${operator}`;
+      }
+    }
+
+    // The Equals Logic
+
     const currentDisplay = `${previousNum} ${operator} ${currentNum}`;
+
     display.value = currentDisplay;
 
-    console.log(
-      `${previousNum} : ${operator} : ${currentNum}`
-    );
-    console.log(display.value);
-  });
+    if (
+      previousNum &&
+      operator &&
+      currentNum &&
+      buttonValue === '='
+    ) {
+      const num1 = parseFloat(previousNum);
+      const num2 = parseFloat(currentNum);
+
+      let result;
+
+      if (operator === '+') {
+        result = num1 + num2;
+      } else if (operator === '-') {
+        result = num1 - num2;
+      } else if (operator === '*') {
+        result = num1 * num2;
+      } else if (operator === '/') {
+        result = num1 / num2;
+      }
+
+      if (num1 === 0 && num2 !== 0) {
+        result = 'Cannot divide by zero';
+      }
+
+      currentNum = result.toString();
+      display.value = result;
+    }
+  }
+  // Delete functionality
+  if (buttonValue === 'c') {
+    currentNum = '';
+    previousNum = '';
+    operator = '';
+    display.value = '0';
+  } else if (buttonValue === 'DEL') {
+    currentNum = currentNum.slice(0, -1);
+    display.value = currentNum;
+  }
+
+  console.log(
+    `${previousNum} : ${operator} : ${currentNum}`
+  );
+  console.log(display.value);
 });
 
 // Initial Load
 
 if (currentNum.length === 0) {
-  display.value = currentNum;
+  display.value = '0';
 }
