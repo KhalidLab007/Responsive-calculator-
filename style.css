@@ -62,3 +62,7 @@ button{
 .cancel{
   background:  #d32f2f;;
 }
+
+.equal{
+  grid-column: 2/4;
+}
