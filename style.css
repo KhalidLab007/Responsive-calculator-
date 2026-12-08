@@ -34,8 +34,10 @@ body{
   text-align: right;
   padding: 10px;
   border-radius: 10px;
-  font-size: 2.5cm;
+  font-size: 1.5rem;
   border: none;
+  padding-left: 1rem;
+  padding-right: 1rem;
 }
 
 .buttons{
@@ -54,11 +56,27 @@ button{
   color: #ffffff;
 }
 
+button:active{
+  background-color: #505050;
+}
+
 .operator{
   background: #ff9500;
   color: #000000;
 }
 
+.operator:active{
+  background-color: #f4a940;
+}
+
 .cancel{
   background:  #d32f2f;;
+}
+
+.cancel:active{
+  background-color: #e83636;
+}
+
+.equal{
+  grid-column: 2/4;
 }
