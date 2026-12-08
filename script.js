@@ -106,8 +106,44 @@ buttonsContainer.forEach((button) => {
         currentNum = currentNum.slice(0, -1);
         display.value = currentNum;
       }
+
+      // Operators & State Saving
+      if (
+        event.target.textContent === '+' ||
+        event.target.textContent === '-' ||
+        event.target.textContent === '*' ||
+        event.target.textContent === '/'
+      ) {
+        previousNum = currentNum;
+        currentNum = '';
+
+        if (
+          event.target.textContent === '0' ||
+          event.target.textContent === '1' ||
+          event.target.textContent === '2' ||
+          event.target.textContent === '3' ||
+          event.target.textContent === '4' ||
+          event.target.textContent === '5' ||
+          event.target.textContent === '1' ||
+          event.target.textContent === '1' ||
+          event.target.textContent === '6' ||
+          event.target.textContent === '7' ||
+          event.target.textContent === '8' ||
+          event.target.textContent === '9' ||
+          event.target.textContent === '.'
+        ) {
+          currentNum = event.target.textContent;
+        } else {
+          operator = event.target.textContent;
+        }
+        const currentDisplay = `${previousNum} ${operator} ${currentNum}`;
+        display.value = currentDisplay;
+      }
     }
 
+    console.log(
+      `${previousNum} : ${operator} : ${currentNum}`
+    );
     console.log(display.value);
   });
 });
