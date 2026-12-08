@@ -136,11 +136,6 @@ buttonsContainer.addEventListener('click', (event) => {
     currentNum = currentNum.slice(0, -1);
     display.value = currentNum;
   }
-
-  console.log(
-    `${previousNum} : ${operator} : ${currentNum}`
-  );
-  console.log(display.value);
 });
 
 // Initial Load
